@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { 
   X, 
+  ArrowLeft,
   Bot, 
   Sparkles, 
   Send, 
@@ -257,13 +258,13 @@ export default function SmartAssistantModal({ isOpen, onClose, onProduct, onShop
       >
         {/* ── Top Header Matching Reference Image ── */}
         <div className="px-5 pt-5 pb-3 flex items-center justify-between flex-shrink-0 z-30">
-          {/* Close Button on left */}
+          {/* Back Button on left */}
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-gray-200/80 shadow-2xs flex items-center justify-center text-gray-700 active:scale-95 transition-transform"
-            aria-label="Close"
+            className="w-8.5 h-8.5 rounded-full bg-white shadow-xs border border-gray-200/80 flex items-center justify-center text-[#8586f2] active:scale-95 transition-transform"
+            aria-label="Back"
           >
-            <X size={17} />
+            <ArrowLeft size={18} />
           </button>
 
           {/* Centered Pill Toggle: Chat | Voice */}

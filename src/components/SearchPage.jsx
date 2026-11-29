@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Search, X, MapPin, Star, Heart, ChevronRight, Plus, SlidersHorizontal, RotateCcw } from 'lucide-react';
+import { Search, X, MapPin, Star, Heart, ChevronRight, Plus, SlidersHorizontal, RotateCcw, ArrowLeft } from 'lucide-react';
 import { CATEGORIES, RECENT_SEARCHES, INITIAL_SHOPS, INITIAL_PRODUCTS } from '../data/mockData';
 import FilterDrawerModal from './FilterDrawerModal';
 
@@ -16,7 +16,7 @@ const CAT_3D_ICONS = {
   cases:      '/icons/categories/cases.png',
 };
 
-export default function SearchPage({ onShop, onProduct, favorites, onToggleFav, onAddToCart, initialQuery = '' }) {
+export default function SearchPage({ onShop, onProduct, favorites, onToggleFav, onAddToCart, initialQuery = '', onBack }) {
   const [query, setQuery] = useState(initialQuery);
   const [recentSearches, setRecentSearches] = useState(RECENT_SEARCHES);
   const [activeCategory, setActiveCategory] = useState(null);
@@ -119,6 +119,15 @@ export default function SearchPage({ onShop, onProduct, favorites, onToggleFav, 
       {/* ── Search Header ── */}
       <div className="px-4 pt-4 pb-4 text-white flex-shrink-0 z-30" style={{ background: '#8586f2' }}>
         <div className="flex items-center gap-2">
+          {onBack && (
+            <button
+              onClick={onBack}
+              className="w-8.5 h-8.5 rounded-full bg-white shadow-xs flex items-center justify-center text-[#8586f2] active:scale-95 transition-transform flex-shrink-0"
+              aria-label="Back"
+            >
+              <ArrowLeft size={18} />
+            </button>
+          )}
           <div className="flex-1 flex items-center gap-2 bg-white rounded-full px-4 py-2.5 shadow-sm">
             <Search size={16} className="text-[#8586f2] flex-shrink-0" />
             <input

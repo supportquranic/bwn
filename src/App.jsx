@@ -145,7 +145,7 @@ function ProductSquareCard({ product, onProduct, onAddToCart }) {
 }
 
 /* ── Favorites Page (Full-width toggle switch: Saved Products or Saved Shops) ── */
-function FavoritesPage({ favorites, onProduct, onShop, onToggleFav, onAddToCart }) {
+function FavoritesPage({ favorites, onProduct, onShop, onToggleFav, onAddToCart, onBack }) {
   const [savedTab, setSavedTab] = useState('products'); // 'products' | 'shops'
   const favProducts = INITIAL_PRODUCTS.filter(p => favorites.includes(p.id));
   const favShops = INITIAL_SHOPS.filter(s => favorites.includes(s.id));
@@ -153,9 +153,20 @@ function FavoritesPage({ favorites, onProduct, onShop, onToggleFav, onAddToCart 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-white">
       {/* ── Top Header ── */}
-      <div className="px-4 pt-4 pb-3.5 text-white flex-shrink-0 z-30" style={{ background: '#8586f2' }}>
-        <h2 className="text-white text-lg font-black tracking-tight">Saved</h2>
-        <p className="text-white/80 text-[11px] font-medium">{favorites.length} total saved items</p>
+      <div className="px-4 pt-4 pb-3.5 text-white flex-shrink-0 z-30 flex items-center gap-3" style={{ background: '#8586f2' }}>
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="w-8.5 h-8.5 rounded-full bg-white shadow-xs flex items-center justify-center text-[#8586f2] active:scale-95 transition-transform flex-shrink-0"
+            aria-label="Back"
+          >
+            <ArrowLeft size={18} />
+          </button>
+        )}
+        <div>
+          <h2 className="text-white text-lg font-black tracking-tight leading-snug">Saved</h2>
+          <p className="text-white/80 text-[11px] font-medium leading-none mt-0.5">{favorites.length} total saved items</p>
+        </div>
       </div>
 
       {/* ── Full-Width Segmented Toggle Switch (Saved Products on left, Saved Shops on right) ── */}
@@ -332,7 +343,7 @@ function ShopShowcaseCard({ shop, onShop }) {
 }
 
 /* ── Shops Page (All shops rendered in Explore page's showcase card style) ── */
-function ShopsPage({ onShop, favorites, onToggleFav }) {
+function ShopsPage({ onShop, favorites, onToggleFav, onBack }) {
   const { shops } = useApp();
   const shopList = shops && shops.length > 0 ? shops : INITIAL_SHOPS;
   const [query, setQuery] = useState('');
@@ -351,9 +362,20 @@ function ShopsPage({ onShop, favorites, onToggleFav }) {
   return (
     <div className="h-full flex flex-col overflow-hidden bg-white">
       {/* Brand Header */}
-      <div className="px-4 pt-4 pb-3.5 text-white flex-shrink-0 z-30" style={{ background: '#8586f2' }}>
-        <h2 className="text-white text-lg font-black tracking-tight">All Shops</h2>
-        <p className="text-white/80 text-[11px] font-medium">Bahawalnagar, Pakistan · {shopList.length} verified retailers</p>
+      <div className="px-4 pt-4 pb-3.5 text-white flex-shrink-0 z-30 flex items-center gap-3" style={{ background: '#8586f2' }}>
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="w-8.5 h-8.5 rounded-full bg-white shadow-xs flex items-center justify-center text-[#8586f2] active:scale-95 transition-transform flex-shrink-0"
+            aria-label="Back"
+          >
+            <ArrowLeft size={18} />
+          </button>
+        )}
+        <div>
+          <h2 className="text-white text-lg font-black tracking-tight leading-snug">All Shops</h2>
+          <p className="text-white/80 text-[11px] font-medium leading-none mt-0.5">Bahawalnagar, Pakistan · {shopList.length} verified retailers</p>
+        </div>
       </div>
 
       {/* Same Style Search Bar from Explore Page */}
@@ -606,8 +628,28 @@ function AppShell() {
 
   const toggleFav = (id) => setFavorites(f => f.includes(id) ? f.filter(x => x !== id) : [...f, id]);
 
+  const [tabHistory, setTabHistory] = useState(['home']);
+
   const handleNavClick = (tab) => {
+    if (tab !== activeTab) {
+      setTabHistory(prev => [...prev.filter(t => t !== tab), tab]);
+    }
     setActiveTab(tab);
+    setActiveShopId(null);
+    setActiveProductId(null);
+    setIsCartOpen(false);
+  };
+
+  const handleNavBack = () => {
+    if (tabHistory.length > 1) {
+      const nextHistory = [...tabHistory];
+      nextHistory.pop();
+      const prevTab = nextHistory[nextHistory.length - 1] || 'home';
+      setTabHistory(nextHistory);
+      setActiveTab(prevTab);
+    } else {
+      setActiveTab('home');
+    }
     setActiveShopId(null);
     setActiveProductId(null);
     setIsCartOpen(false);
@@ -619,7 +661,9 @@ function AppShell() {
   const goBackFromShop = () => setActiveShopId(null);
   const goShopFromProduct = (id) => { setActiveProductId(null); setActiveShopId(id); setIsCartOpen(false); };
 
-  const handleSearchFocus = () => { setActiveTab('search'); setActiveShopId(null); setActiveProductId(null); setIsCartOpen(false); };
+  const handleSearchFocus = () => { 
+    handleNavClick('search');
+  };
 
   /* Render page content */
   const renderPage = () => {
@@ -658,7 +702,7 @@ function AppShell() {
             if (startChatWithShop) startChatWithShop(shopId, product);
             setActiveProductId(null);
             setActiveShopId(null);
-            setActiveTab('chats');
+            handleNavClick('chats');
           }}
         />
       );
@@ -699,6 +743,7 @@ function AppShell() {
             onShop={goShop}
             favorites={favorites}
             onToggleFav={toggleFav}
+            onBack={handleNavBack}
           />
         );
       case 'accessories':
@@ -706,6 +751,7 @@ function AppShell() {
           <AccessoriesPage
             onProduct={goProduct}
             onAddToCart={addToCart}
+            onBack={handleNavBack}
           />
         );
       case 'search':
@@ -717,6 +763,7 @@ function AppShell() {
             onToggleFav={toggleFav}
             onAddToCart={addToCart}
             initialQuery={searchQuery}
+            onBack={handleNavBack}
           />
         );
       case 'chats':
@@ -724,6 +771,7 @@ function AppShell() {
           <ChatsPage
             onProduct={goProduct}
             onShop={goShop}
+            onBack={handleNavBack}
           />
         );
       case 'favorites':
@@ -734,6 +782,7 @@ function AppShell() {
             onShop={goShop}
             onToggleFav={toggleFav}
             onAddToCart={addToCart}
+            onBack={handleNavBack}
           />
         );
       case 'account':
@@ -750,6 +799,7 @@ function AppShell() {
             onOpenAddresses={() => setIsAddressesModalOpen(true)}
             onOpenShopDashboard={() => setIsShopDashboardOpen(true)}
             onNavigateTab={handleNavClick}
+            onBack={handleNavBack}
           />
         );
       default:

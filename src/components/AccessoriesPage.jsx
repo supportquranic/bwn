@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, SlidersHorizontal, Plus, X } from 'lucide-react';
+import { Search, SlidersHorizontal, Plus, X, ArrowLeft } from 'lucide-react';
 import { INITIAL_PRODUCTS } from '../data/mockData';
 
 const fmt = n => 'Rs. ' + n.toLocaleString('en-PK');
@@ -67,7 +67,7 @@ function AccessoryProductCard({ product, onProduct, onAddToCart }) {
   );
 }
 
-export default function AccessoriesPage({ onProduct, onAddToCart }) {
+export default function AccessoriesPage({ onProduct, onAddToCart, onBack }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -96,11 +96,22 @@ export default function AccessoriesPage({ onProduct, onAddToCart }) {
   return (
     <div className="h-full flex flex-col overflow-hidden bg-white">
       {/* ── Brand Header (Solid #8586f2, z-30) ── */}
-      <div className="px-4 pt-4 pb-3.5 text-white flex-shrink-0 z-30" style={{ background: '#8586f2' }}>
-        <h2 className="text-white text-lg font-black tracking-tight">Accessories</h2>
-        <p className="text-white/80 text-[11px] font-medium">
-          Bahawalnagar, Pakistan · {allAccessories.length} verified accessories
-        </p>
+      <div className="px-4 pt-4 pb-3.5 text-white flex-shrink-0 z-30 flex items-center gap-3" style={{ background: '#8586f2' }}>
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="w-8.5 h-8.5 rounded-full bg-white shadow-xs flex items-center justify-center text-[#8586f2] active:scale-95 transition-transform flex-shrink-0"
+            aria-label="Back"
+          >
+            <ArrowLeft size={18} />
+          </button>
+        )}
+        <div>
+          <h2 className="text-white text-lg font-black tracking-tight leading-snug">Accessories</h2>
+          <p className="text-white/80 text-[11px] font-medium leading-none mt-0.5">
+            Bahawalnagar, Pakistan · {allAccessories.length} verified accessories
+          </p>
+        </div>
       </div>
 
       {/* ── Same Style Search Bar from Explore Page ── */}

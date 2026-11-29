@@ -2,7 +2,7 @@ import { useState } from 'react';
 import {
   ShoppingBag, Heart as HeartIcon, MapPin, Ticket, Users, HelpCircle,
   Info, ChevronRight, LogOut, Bell, Shield, Star, Store, User,
-  ArrowRight, ShieldCheck, Phone, CheckCircle, ExternalLink, Settings
+  ArrowRight, ArrowLeft, ShieldCheck, Phone, CheckCircle, ExternalLink, Settings
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -25,7 +25,8 @@ export default function AccountPage({
   onOpenOrders,
   onOpenAddresses,
   onOpenShopDashboard,
-  onNavigateTab
+  onNavigateTab,
+  onBack
 }) {
   const { currentUser, role, logoutUser, shops, orders = [], addresses = [] } = useApp();
   const effectiveRole = role || propRole || 'customer';
@@ -57,9 +58,20 @@ export default function AccountPage({
   return (
     <div className="h-full overflow-y-auto hide-scrollbar pb-28 bg-[#f8f9fc] smooth-scroll">
       {/* ── Solid Brand Header (No gradients) ── */}
-      <div className="px-4 pt-6 pb-10 text-white" style={{ background: '#8586f2' }}>
-        <h2 className="text-white text-xl font-black">My Account</h2>
-        <p className="text-white/80 text-xs mt-0.5">Bahawal Market · Bahawalnagar</p>
+      <div className="px-4 pt-5 pb-10 text-white flex items-center gap-3" style={{ background: '#8586f2' }}>
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="w-8.5 h-8.5 rounded-full bg-white shadow-xs flex items-center justify-center text-[#8586f2] active:scale-95 transition-transform flex-shrink-0"
+            aria-label="Back"
+          >
+            <ArrowLeft size={18} />
+          </button>
+        )}
+        <div>
+          <h2 className="text-white text-xl font-black leading-snug">My Account</h2>
+          <p className="text-white/80 text-xs mt-0.5 leading-none">Bahawal Market · Bahawalnagar</p>
+        </div>
       </div>
 
       {/* ── Profile Card (overlapping header) ── */}

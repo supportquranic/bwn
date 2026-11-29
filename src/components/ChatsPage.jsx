@@ -96,7 +96,7 @@ const SPECIAL_OFFERS = [
   },
 ];
 
-export default function ChatsPage({ onProduct, onShop }) {
+export default function ChatsPage({ onProduct, onShop, onBack }) {
   const { 
     chats = [], 
     activeChatId, 
@@ -163,7 +163,7 @@ export default function ChatsPage({ onProduct, onShop }) {
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setActiveChatId(null)}
-              className="w-8.5 h-8.5 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 active:scale-95 transition-transform"
+              className="w-8.5 h-8.5 rounded-full bg-white shadow-xs border border-gray-100 flex items-center justify-center text-[#8586f2] active:scale-95 transition-transform flex-shrink-0"
               aria-label="Back to chat list"
             >
               <ArrowLeft size={18} />
@@ -388,6 +388,15 @@ export default function ChatsPage({ onProduct, onShop }) {
       {/* ── Top Header matching Reference Image ── */}
       <div className="px-5 pt-6 pb-2 bg-white flex-shrink-0 z-30 flex items-center justify-between">
         <div className="flex items-center gap-3">
+          {onBack && (
+            <button
+              onClick={onBack}
+              className="w-8.5 h-8.5 rounded-full bg-white shadow-xs border border-gray-200 flex items-center justify-center text-[#8586f2] active:scale-95 transition-transform flex-shrink-0"
+              aria-label="Back"
+            >
+              <ArrowLeft size={18} />
+            </button>
+          )}
           {/* User Avatar with Welcome back */}
           <div className="w-11 h-11 rounded-full bg-[#8586f2]/15 border-2 border-[#8586f2]/30 flex items-center justify-center text-[#8586f2] font-black text-sm flex-shrink-0 overflow-hidden">
             <span className="text-base">👤</span>
