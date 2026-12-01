@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Compass, Store, Headphones, MessageCircle, Heart, User, Star, ArrowUpRight, Search, SlidersHorizontal, X, Plus, LogOut } from 'lucide-react';
+import { Compass, Store, Headphones, MessageCircle, Heart, User, Star, ArrowUpRight, ArrowLeft, Search, SlidersHorizontal, X, Plus, LogOut } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
 import { INITIAL_PRODUCTS, INITIAL_SHOPS } from './data/mockData';
 import { useCustomImages } from './utils/imageStore';
