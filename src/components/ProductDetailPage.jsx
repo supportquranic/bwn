@@ -247,7 +247,7 @@ function DeliveryCheckoutPage({ product, shop, onBack, onOpenOrders }) {
 
   if (placedOrder) {
     return (
-      <div className="h-full flex flex-col overflow-hidden bg-[#f8f9fc]">
+      <div className="h-full flex flex-col overflow-hidden bg-[#f8f9fc] page-enter-fade">
         {/* Header */}
         <div className="px-4 pt-5 pb-4 text-white flex-shrink-0 text-center" style={{ background: '#8586f2' }}>
           <div className="w-12 h-12 rounded-full bg-white text-[#8586f2] flex items-center justify-center mx-auto mb-2 shadow-xs">
@@ -332,7 +332,7 @@ function DeliveryCheckoutPage({ product, shop, onBack, onOpenOrders }) {
   }
 
   return (
-    <div className="h-full flex flex-col overflow-hidden bg-[#f8f9fc]">
+    <div className="h-full flex flex-col overflow-hidden bg-[#f8f9fc] page-enter-forward">
       {/* ── Fixed Top Purple Header ── */}
       <div className="px-4 pt-4 pb-3.5 text-white flex-shrink-0 z-30 flex items-center gap-3" style={{ background: '#8586f2' }}>
         <button

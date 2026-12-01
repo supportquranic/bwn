@@ -179,7 +179,7 @@ export default function ShopDetailPage({ shopId, onBack, onProduct, favorites, o
 
       {/* ── Content: Reviews Tab OR Products Grid ── */}
       {activeTab === 'reviews' ? (
-        <div className="px-4 mt-3 space-y-3">
+        <div key="shop-tab-reviews" className="px-4 mt-3 space-y-3 tab-content-fade">
           {/* Rating Summary Card */}
           <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-xs">
             <div className="flex items-center justify-between">
@@ -263,7 +263,7 @@ export default function ShopDetailPage({ shopId, onBack, onProduct, favorites, o
           </div>
         </div>
       ) : (
-        <div className="px-4 mt-3 space-y-4">
+        <div key={`shop-tab-${activeTab}`} className="px-4 mt-3 space-y-4 tab-content-fade">
           {/* Products Grid — Using exact Explore page square product card layout & styling */}
           {filteredProducts.length > 0 ? (
             <div className="grid grid-cols-2 gap-2.5">

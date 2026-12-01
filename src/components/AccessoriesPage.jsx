@@ -180,7 +180,7 @@ export default function AccessoriesPage({ onProduct, onAddToCart, onBack }) {
         </div>
 
         {/* Products Grid */}
-        <div className="px-4 mt-3">
+        <div key={activeCategory} className="px-4 mt-3 tab-content-fade">
           {filteredAccessories.length > 0 ? (
             <div className="grid grid-cols-2 gap-2.5">
               {filteredAccessories.map(p => (

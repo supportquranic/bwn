@@ -157,7 +157,7 @@ export default function ChatsPage({ onProduct, onShop, onBack }) {
     const isChannel = activeChat.isChannel;
 
     return (
-      <div className="h-full flex flex-col overflow-hidden bg-[#f8f9fc] relative">
+      <div key={`thread-${activeChat.id}`} className="h-full flex flex-col overflow-hidden bg-[#f8f9fc] relative page-enter-forward">
         {/* Chat Header */}
         <div className="px-4 pt-4 pb-3.5 bg-white border-b border-gray-100 flex-shrink-0 z-30 flex items-center justify-between shadow-2xs">
           <div className="flex items-center gap-3 min-w-0">
@@ -502,7 +502,7 @@ export default function ChatsPage({ onProduct, onShop, onBack }) {
       </div>
 
       {/* ── Scrollable Body with Stories and Content ── */}
-      <div className="flex-1 overflow-y-auto hide-scrollbar pb-32 smooth-scroll">
+      <div key={`seg-${segmentTab}`} className="flex-1 overflow-y-auto hide-scrollbar pb-32 smooth-scroll tab-content-fade">
         {/* Stories / Active Shops Row (Matching Reference Image) */}
         {segmentTab === 'chats' && (
           <div className="px-5 pt-1 pb-4">

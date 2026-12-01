@@ -490,7 +490,7 @@ export default function HomePage({ onShop, onProduct, favorites, onToggleFav, on
       : rawItems;
 
     return (
-      <div className="h-full flex flex-col overflow-hidden bg-white">
+      <div className="h-full flex flex-col overflow-hidden bg-white page-enter-forward">
         {/* Fixed Top Purple Header */}
         <div className="px-4 pt-4 pb-3.5 text-white flex-shrink-0 z-30 flex items-center justify-between" style={{ background: '#8586f2' }}>
           <div className="flex items-center gap-3">

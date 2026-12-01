@@ -213,7 +213,7 @@ function FavoritesPage({ favorites, onProduct, onShop, onToggleFav, onAddToCart,
       {/* ── Content View ── */}
       <div className="flex-1 overflow-y-auto hide-scrollbar pb-28 bg-[#f8f9fc] smooth-scroll">
         {savedTab === 'shops' ? (
-          <div className="px-4 mt-3">
+          <div key="saved-shops" className="px-4 mt-3 tab-content-fade">
             <div className="mb-2.5 flex items-center justify-between">
               <span className="text-xs font-bold text-black">Bookmarked Retailers</span>
               <span className="text-xs text-black/40 font-medium">{favShops.length} shops</span>
@@ -238,7 +238,7 @@ function FavoritesPage({ favorites, onProduct, onShop, onToggleFav, onAddToCart,
             )}
           </div>
         ) : (
-          <div className="px-4 mt-3">
+          <div key="saved-products" className="px-4 mt-3 tab-content-fade">
             <div className="mb-2.5 flex items-center justify-between">
               <span className="text-xs font-bold text-black">Wishlist Items</span>
               <span className="text-xs text-black/40 font-medium">{favProducts.length} items</span>
@@ -567,6 +567,7 @@ function AppShell() {
 
       // 3. If Cart page is open, close cart
       if (isCartOpen) {
+        setNavDirection('back');
         setIsCartOpen(false);
         window.history.pushState({ app: 'bahawal-market' }, '');
         return;
@@ -574,6 +575,7 @@ function AppShell() {
 
       // 4. If Product detail view is active, navigate back
       if (activeProductId) {
+        setNavDirection('back');
         setActiveProductId(null);
         window.history.pushState({ app: 'bahawal-market' }, '');
         return;
@@ -581,6 +583,7 @@ function AppShell() {
 
       // 5. If Shop detail view is active, navigate back
       if (activeShopId) {
+        setNavDirection('back');
         setActiveShopId(null);
         window.history.pushState({ app: 'bahawal-market' }, '');
         return;
@@ -588,6 +591,7 @@ function AppShell() {
 
       // 6. If on any tab other than Explore (Home), return to Explore
       if (activeTab !== 'home') {
+        setNavDirection('back');
         setActiveTab('home');
         window.history.pushState({ app: 'bahawal-market' }, '');
         return;
@@ -629,8 +633,10 @@ function AppShell() {
   const toggleFav = (id) => setFavorites(f => f.includes(id) ? f.filter(x => x !== id) : [...f, id]);
 
   const [tabHistory, setTabHistory] = useState(['home']);
+  const [navDirection, setNavDirection] = useState('tab'); // 'tab' | 'forward' | 'back'
 
   const handleNavClick = (tab) => {
+    setNavDirection('tab');
     if (tab !== activeTab) {
       setTabHistory(prev => [...prev.filter(t => t !== tab), tab]);
     }
@@ -641,6 +647,7 @@ function AppShell() {
   };
 
   const handleNavBack = () => {
+    setNavDirection('back');
     if (tabHistory.length > 1) {
       const nextHistory = [...tabHistory];
       nextHistory.pop();
@@ -655,14 +662,23 @@ function AppShell() {
     setIsCartOpen(false);
   };
 
-  const goShop = (id) => { setActiveShopId(id); setActiveProductId(null); setIsCartOpen(false); };
-  const goProduct = (id) => { setActiveProductId(id); setIsCartOpen(false); };
-  const goBackFromProduct = () => setActiveProductId(null);
-  const goBackFromShop = () => setActiveShopId(null);
-  const goShopFromProduct = (id) => { setActiveProductId(null); setActiveShopId(id); setIsCartOpen(false); };
+  const openCartPage = () => { setNavDirection('forward'); setIsCartOpen(true); };
+  const closeCartPage = () => { setNavDirection('back'); setIsCartOpen(false); };
+  const goShop = (id) => { setNavDirection('forward'); setActiveShopId(id); setActiveProductId(null); setIsCartOpen(false); };
+  const goProduct = (id) => { setNavDirection('forward'); setActiveProductId(id); setIsCartOpen(false); };
+  const goBackFromProduct = () => { setNavDirection('back'); setActiveProductId(null); };
+  const goBackFromShop = () => { setNavDirection('back'); setActiveShopId(null); };
+  const goShopFromProduct = (id) => { setNavDirection('forward'); setActiveProductId(null); setActiveShopId(id); setIsCartOpen(false); };
 
-  const handleSearchFocus = () => { 
-    handleNavClick('search');
+  const handleSearchFocus = () => {
+    setNavDirection('forward');
+    if (activeTab !== 'search') {
+      setTabHistory(prev => [...prev.filter(t => t !== 'search'), 'search']);
+    }
+    setActiveTab('search');
+    setActiveShopId(null);
+    setActiveProductId(null);
+    setIsCartOpen(false);
   };
 
   /* Render page content */
@@ -672,7 +688,7 @@ function AppShell() {
       return (
         <CartPage
           cart={cart}
-          onBack={() => setIsCartOpen(false)}
+          onBack={closeCartPage}
           onProduct={(id) => {
             setIsCartOpen(false);
             goProduct(id);
@@ -696,13 +712,17 @@ function AppShell() {
           favorites={favorites}
           onToggleFav={toggleFav}
           onAddToCart={addToCart}
-          onOpenCart={() => setIsCartOpen(true)}
+          onOpenCart={openCartPage}
           onOpenOrders={() => setIsOrdersModalOpen(true)}
           onStartChat={({ shopId, product }) => {
             if (startChatWithShop) startChatWithShop(shopId, product);
+            setNavDirection('forward');
             setActiveProductId(null);
             setActiveShopId(null);
-            handleNavClick('chats');
+            if (activeTab !== 'chats') {
+              setTabHistory(prev => [...prev.filter(t => t !== 'chats'), 'chats']);
+            }
+            setActiveTab('chats');
           }}
         />
       );
@@ -730,7 +750,7 @@ function AppShell() {
             favorites={favorites}
             onToggleFav={toggleFav}
             onSearchFocus={handleSearchFocus}
-            onOpenCart={() => setIsCartOpen(true)}
+            onOpenCart={openCartPage}
             cartCount={cartCount}
             onAddToCart={addToCart}
             onNavigateTab={handleNavClick}
@@ -809,8 +829,8 @@ function AppShell() {
 
   if (isAdminMode) {
     return (
-      <div className="fixed inset-0 flex flex-col bg-[#4440cf] overflow-hidden max-w-md mx-auto">
-        <div className="flex-1 overflow-hidden relative">
+      <div className="fixed inset-0 flex flex-col bg-[#f8f9fc] overflow-hidden max-w-md mx-auto">
+        <div className="flex-1 overflow-hidden relative page-enter-fade">
           <AdminVisualEditor 
             onExit={() => {
               setIsAdminMode(false);
@@ -828,11 +848,28 @@ function AppShell() {
 
   const showNav = !activeProductId && !isCartOpen; // hide bottom nav when viewing product or full cart
 
+  const pageKey = isCartOpen
+    ? 'cart'
+    : activeProductId
+    ? `product-${activeProductId}`
+    : activeShopId
+    ? `shop-${activeShopId}`
+    : `tab-${activeTab}`;
+
+  const pageAnimClass =
+    navDirection === 'forward'
+      ? 'page-enter-forward'
+      : navDirection === 'back'
+      ? 'page-enter-back'
+      : 'page-enter-fade';
+
   return (
-    <div className="fixed inset-0 flex flex-col bg-[#4440cf] overflow-hidden max-w-md mx-auto">
+    <div className="fixed inset-0 flex flex-col bg-[#f8f9fc] overflow-hidden max-w-md mx-auto">
       {/* Page */}
       <div className="flex-1 overflow-hidden relative">
-        {renderPage()}
+        <div key={pageKey} className={`h-full w-full ${pageAnimClass}`}>
+          {renderPage()}
+        </div>
       </div>
 
       {/* Bottom Nav */}
